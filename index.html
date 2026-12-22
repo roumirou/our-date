@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6495ed">
+<title>For Roumi Rou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="tags"></div>
+
+<div id="hud" hidden>
+  <div id="objective"><span id="arrow" aria-hidden="true">➤</span><span id="objText"></span></div>
+  <div id="status"></div>
+  <div id="emotes">
+    <button data-em="heart" aria-label="Send a heart">🤍</button>
+    <button data-em="wave" aria-label="Wave">👋</button>
+    <button data-em="alabo2a" class="word">alabo2a</button>
+  </div>
+  <button id="action" class="btn" hidden></button>
+  <div id="hint">Drag here to walk</div>
+</div>
+<div id="stick" hidden><i></i></div>
+<button id="mute" aria-label="Sound">♪</button>
+
+<div id="picks" hidden><h2></h2><div class="row"></div><p></p></div>
+<div id="note"></div>
+
+<section id="intro" class="sheet">
+  <div class="card" id="invite">
+    <p class="small" id="invFrom"></p>
+    <h1 id="invTitle"></h1>
+    <p id="invBody"></p>
+    <div class="answers"><button class="btn" id="yes"></button><button class="btn quiet" id="no">la</button></div>
+  </div>
+  <div class="card pass" id="pass" hidden>
+    <header><b>Boarding pass</b><span>Tonight</span></header>
+    <div class="route"><div><strong>CAI</strong><span>Cairo</span></div><i>✈</i><div><strong>VRN</strong><span>Verona</span></div></div>
+    <dl><div><dt>Passengers</dt><dd id="passNames"></dd></div><div><dt>Seats</dt><dd>1A, 1B</dd></div><div><dt>To</dt><dd>Desenzano</dd></div></dl>
+    <div class="bars" aria-hidden="true"></div>
+    <button class="btn" id="board">Let's go</button>
+  </div>
+  <div class="card" id="wait" hidden>
+    <h1 id="waitTitle"></h1><p id="waitBody"></p>
+    <button class="btn quiet" id="solo"></button>
+  </div>
+</section>
+
+<section id="flight" hidden>
+  <div class="window"><div class="land"></div><div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div></div>
+  <p id="flightText"></p>
+  <button class="btn quiet" id="skip">Skip the flight</button>
+</section>
+
+<section id="letter" class="sheet" hidden><div class="paper"><p id="letterText"></p><span id="letterFrom"></span></div><button class="btn" id="keep"></button></section>
+<section id="end" class="sheet" hidden><div class="card"><h1>Our night in Desenzano</h1><p id="endBody"></p><button class="btn" id="stay">Keep walking</button><button class="btn quiet" id="again">Start again</button><p class="credit">Music: <a href="https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg" target="_blank" rel="noopener">Clair de Lune</a> (Debussy), played by Laurens Goedhart, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p></div></section>
+
+<div id="fade"></div>
+<div id="fatal" hidden></div>
+<script type="module" src="js/main.js"></script>
+<script>
+addEventListener('error', function (e) { if (!window.__ready) { var f = document.getElementById('fatal'); f.hidden = false; f.textContent = 'The page could not load. Check your connection and refresh.'; } }, true);
+</script>
+</body>
+</html>
